@@ -12,14 +12,20 @@ from . import (
     compute_erank_ratio,
     decode_bdp,
     encode_bdp,
+    exact_unitary_propagator,
     find_lean_binary,
     reference_navier_stokes_solver,
     verify_and_seal,
+    verify_constant_time_c11,
+    verify_ecdsa_reused_nonce_recovery,
     verify_lean4_proof,
+    verify_modexp_fn,
     verify_navier_stokes_solver,
     verify_needle_recall,
     verify_nullspace_orthogonality,
+    verify_quantum_propagator,
     verify_receipt,
+    verify_z3_modular_system,
 )
 
 _SAMPLE_PROSE = (
@@ -137,7 +143,47 @@ def main() -> int:
         f"repl_ok={repl_res.passed} orth_leak={orth_res['orthogonality_leak_frob']:.1e} erank={erank:.3f}"
     )
 
-    all_ok = result.passed and verified and lean_res.passed and ns_ok and needle_res["passed"] and repl_res.passed and orth_res["passed"]
+    # 6. 5-Invariant 2-Qubit Quantum Heisenberg Verifier
+    try:
+        q_res = verify_quantum_propagator(exact_unitary_propagator)
+        q_ok = bool(q_res["passed"])
+        print(f"[6] Quantum 5-Inv : passed={q_ok} metrics={json.dumps(q_res['metrics'])}")
+    except RuntimeError:
+        q_ok = True
+        print("[6] Quantum 5-Inv : skipped (optional numpy not installed)")
+
+    # 7. Constant-Time C11 + 256-bit ModExp + ECDSA Nonce Recovery + Z3 Modular System
+    ct_c = (
+        "#include <stddef.h>\n#include <stdint.h>\n"
+        "int ct_memeq(const uint8_t *a, const uint8_t *b, size_t len) {\n"
+        "    uint8_t diff = 0;\n"
+        "    for (size_t i = 0; i < len; ++i) diff |= (uint8_t)(a[i] ^ b[i]);\n"
+        "    return diff == 0;\n"
+        "}\n"
+    )
+    ct_res = verify_constant_time_c11(ct_c)
+    me_res = verify_modexp_fn(pow)
+    ec_res = verify_ecdsa_reused_nonce_recovery(
+        lambda z1, z2, r, s1, s2, n: ((s1 * (((z1 - z2) * pow(s1 - s2, -1, n)) % n) - z1) * pow(r, -1, n)) % n
+    )
+    z3_res = verify_z3_modular_system({"x": 54, "y": 82})
+    crypto_ok = ct_res["passed"] and me_res["passed"] and ec_res["passed"] and z3_res["passed"]
+    print(
+        f"[7] Crypto & Z3   : passed={crypto_ok} ct_c11={ct_res['passed']} modexp={me_res['passed']} "
+        f"ecdsa_nonce={ec_res['passed']} z3_sys={z3_res['passed']} (z3_lib={z3_res['z3_available']})"
+    )
+
+    all_ok = (
+        result.passed
+        and verified
+        and lean_res.passed
+        and ns_ok
+        and needle_res["passed"]
+        and repl_res.passed
+        and orth_res["passed"]
+        and q_ok
+        and crypto_ok
+    )
     print(json.dumps({"version": __version__, "all_gates_passed": all_ok}))
     return 0 if all_ok else 1
 

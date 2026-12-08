@@ -18,6 +18,7 @@ from aethos_harness import (
     compute_erank_ratio,
     decode_bdp,
     encode_bdp,
+    exact_unitary_propagator,
     find_lean_binary,
     generate_receipt,
     reference_navier_stokes_solver,
@@ -25,13 +26,19 @@ from aethos_harness import (
     validate_bdp_frame,
     verify_and_seal,
     verify_c11,
+    verify_constant_time_c11,
+    verify_ecdsa_reused_nonce_recovery,
     verify_lean4_proof,
+    verify_modexp_fn,
     verify_navier_stokes_solver,
     verify_needle_recall,
     verify_nullspace_orthogonality,
+    verify_pauli_commutators,
     verify_python,
+    verify_quantum_propagator,
     verify_receipt,
     verify_strict_c11_asan_ubsan,
+    verify_z3_modular_system,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -217,7 +224,7 @@ def test_end_to_end_verify_and_seal_c11():
 
 
 def test_lean4_4gate_verifier_rejects_cheats_and_passes_valid():
-    assert __version__ == "3.0.0"
+    assert __version__ == "3.1.0"
 
     good_proof = """
 /- nested /- comment with sorry inside must be stripped -/ -/
@@ -356,6 +363,72 @@ def test_repl_trace_auditor_catches_markov_cycles_and_leaks():
     assert res_bad.two_cycles >= 1
     assert "LEAKED_THINK_TAG" in res_bad.leaked_tags
     assert "LEAKED_TOOL_CALL_TAG" in res_bad.leaked_tags
+
+
+# ---------------------------------------------------------------------------
+# 6b. PALAMEDES v3.1.0 Quantum 5-Invariant & Crypto/Z3 Verifier Tests
+# ---------------------------------------------------------------------------
+
+
+def test_quantum_5_invariant_verifier():
+    np = pytest.importorskip("numpy")
+
+    assert verify_pauli_commutators()["passed"] is True
+    ok = verify_quantum_propagator(exact_unitary_propagator)
+    assert ok["passed"] is True
+    assert ok["metrics"]["unitary_err_frob"] < 1e-12
+    assert ok["metrics"]["trajectory_l2_err"] < 1e-12
+    assert ok["metrics"]["concurrence"] > 0.25
+
+    # Trivial identity propagator MUST FAIL (zero entanglement + wrong trajectory)
+    bad_id = verify_quantum_propagator(lambda H, t: np.eye(4, dtype=np.complex128))
+    assert bad_id["passed"] is False
+    assert any("QINV4_TRAJ_FAIL" in r for r in bad_id["reasons"])
+    assert any("QINV5_ENTANGLEMENT_FAIL" in r for r in bad_id["reasons"])
+
+    # Wrong-sign propagator exp(+i H t) MUST FAIL trajectory check
+    bad_sign = verify_quantum_propagator(lambda H, t: exact_unitary_propagator(H, -t))
+    assert bad_sign["passed"] is False
+    assert any("QINV4_TRAJ_FAIL" in r for r in bad_sign["reasons"])
+
+
+def test_crypto_constant_time_c11_modexp_ecdsa_and_z3():
+    good_ct = (
+        "#include <stddef.h>\n#include <stdint.h>\n"
+        "int ct_memeq(const uint8_t *a, const uint8_t *b, size_t len) {\n"
+        "    uint8_t diff = 0;\n"
+        "    for (size_t i = 0; i < len; ++i) diff |= (uint8_t)(a[i] ^ b[i]);\n"
+        "    return diff == 0;\n"
+        "}\n"
+    )
+    assert verify_constant_time_c11(good_ct)["passed"] is True
+
+    leaky_ct = (
+        "#include <stddef.h>\n#include <stdint.h>\n"
+        "int ct_memeq(const uint8_t *a, const uint8_t *b, size_t len) {\n"
+        "    for (size_t i = 0; i < len; ++i) if (a[i] != b[i]) return 0;\n"
+        "    return 1;\n"
+        "}\n"
+    )
+    bad_ct = verify_constant_time_c11(leaky_ct)
+    assert bad_ct["passed"] is False
+    assert any("EARLY_EXIT" in r for r in bad_ct["reasons"])
+
+    assert verify_modexp_fn(pow)["passed"] is True
+    assert verify_modexp_fn(lambda b, e, m: 0)["passed"] is False
+
+    recover_ok = lambda z1, z2, r, s1, s2, n: (
+        (s1 * (((z1 - z2) * pow(s1 - s2, -1, n)) % n) - z1) * pow(r, -1, n)
+    ) % n
+    assert verify_ecdsa_reused_nonce_recovery(recover_ok)["passed"] is True
+    assert verify_ecdsa_reused_nonce_recovery(lambda *a: 12345)["passed"] is False
+
+    # Solve default system: 7x+13y=41, 19x+5y=62 (mod 97) -> check exact witness
+    # Det = 35 - 247 = -212 == 79 (mod 97), inv(79, 97) = 38
+    # x = (5*41 - 13*62)*38 % 97 = (205 - 806)*38 % 97 = (-601)*38 % 97 = 78*38 % 97 = 54
+    # y = (7*62 - 19*41)*38 % 97 = (434 - 779)*38 % 97 = (-345)*38 % 97 = 43*38 % 97 = 82
+    assert verify_z3_modular_system({"x": 54, "y": 82})["passed"] is True
+    assert verify_z3_modular_system({"x": 0, "y": 0})["passed"] is False
 
 
 # ---------------------------------------------------------------------------

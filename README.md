@@ -1,4 +1,4 @@
-# AETHOS-PALAMEDES Evaluation & Deterministic Verification Harness (`aethos-eval-harness` v3.0.0)
+# AETHOS-PALAMEDES Evaluation & Deterministic Verification Harness (`aethos-eval-harness` v3.1.0)
 
 ```text
 // FULL SOVEREIGNTY · LOCAL PTY HARNESS — Zero-LLM-Bias Mechanical Verification for AETHOS-PALAMEDES
@@ -7,7 +7,7 @@
 > **Use the Luminia CLI (`luminia`) for Full Sovereignty.**
 > Keep your repositories 100% local while executing multi-step `<tool_call>` remediation, volatile RAM-Warp C11 ASan/UBSan & Pytest gates, BDP-v1 Telepathy (`-85.66%` tokens), Lean-4 4-Gate formal proof checks, 5-Invariant spectral Navier-Stokes verification, and Long-Horizon `>262K` YaRN missions.
 
-[![Version: 3.0.0](https://img.shields.io/badge/version-v3.0.0-blue.svg)](https://platform.luminiaproductions.com)
+[![Version: 3.1.0](https://img.shields.io/badge/version-v3.1.0-blue.svg)](https://platform.luminiaproductions.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Architecture: PALAMEDES](https://img.shields.io/badge/Architecture-PALAMEDES%20v2--Oracle-emerald)](https://platform.luminiaproductions.com)
 [![Verification: Zero-LLM-Bias](https://img.shields.io/badge/Verification-Lean4%20%7C%20NS--5Inv%20%7C%20RAM--Warp%20%7C%20ZK--V1-cyan)](https://platform.luminiaproductions.com)
@@ -43,10 +43,12 @@ Set up Luminia AETHOS-PALAMEDES v3.0.0 (Sovereign Intelligence & Deterministic V
 
 ---
 
-## 🔬 What's New in `v3.0.0` (PALAMEDES Edition)
+## 🔬 What's New in `v3.1.0` (PALAMEDES / CERBERUS Edition)
 
 | Module | Deterministic Gate | What It Enforces (Zero LLM-as-a-Judge Bias) |
 | :--- | :--- | :--- |
+| **`aethos_harness.quantum_verifier`** | **5-Invariant Quantum Heisenberg Verifier** | Enforces Hermiticity, exact unitarity (`||U†U - I||_F < 1e-11`), norm & energy conservation, exact eigendecomposition trajectory agreement (`< 1e-6`), Pauli `SU(2)` commutators, and genuine 2-qubit entanglement concurrence (`C > 0.25`) — defeating identity/diagonal/wrong-sign cheats. |
+| **`aethos_harness.crypto_z3_verifier`** | **Constant-Time C11, ModExp, ECDSA & Z3 SMT Verifier** | Strict `-Werror` ASan/UBSan C11 constant-time gate rejecting `memcmp`/early-exit branches, 256-bit Curve25519/secp256k1 modular exponentiation vectors, algebraic ECDSA reused-nonce key recovery, and coupled modular Z3 SMT witness validation. |
 | **`aethos_harness.lean4_verifier`** | **Lean-4 4-Gate Kernel Verifier** | Strips nested `/- ... -/` & `--` comments; bans `sorry`/`admit`/`axiom`/`unsafe`/`native_decide`/`set_option`; requires `>= 4` distinct tactics; compiles with real `lean` kernel and audits `#print axioms` on **every** declaration against `{propext, Classical.choice, Quot.sound}`. |
 | **`aethos_harness.physics_verifier`** | **5-Invariant Spectral 2D Navier-Stokes + Strict C11** | Defeats linearized single-mode Taylor-Green cheating (`u · ∇ω ≡ 0`) using a 3-mode non-collinear IC: (1) triad energy cascade in shell `|k| ∈ [5, 10]`, (2) exact nonlinear trajectory vs 2/3-dealiased RK4 reference, (3) inviscid energy/enstrophy conservation & `max|∇·u| < 1e-12`, (4) viscous dissipation identity `dE/dt = -2νZ`, (5) RK4 temporal order `p >= 3.80` + `-std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined`. |
 | **`aethos_harness.long_horizon_verifier`** | **Long-Horizon Needle, REPL Hygiene & Null-Space Auditor** | Generates token-calibrated needle benchmarks (`>262K` / `308K+` YaRN), audits multi-step REPL traces for 1-cycle (`A -> A`) & 2-cycle (`A <-> B`) Markov tool oscillations, leaked tags (`</think>`, `<tool_call>`), and stale summary regurgitation, plus exact FP64 orthogonality leak `||A_orc @ V_1||_F` & Shannon effective rank `erank(S) / r`. |
@@ -177,6 +179,8 @@ aethos-eval-harness/
 │   ├── zk_receipt.py             # Deterministic AETHOS-ZK-V1 cryptographic receipts
 │   ├── lean4_verifier.py         # Lean-4 4-Gate formal proof & #print axioms verifier
 │   ├── physics_verifier.py       # 5-Invariant spectral 2D Navier-Stokes & strict C11 gate
+│   ├── quantum_verifier.py       # 5-Invariant 2-qubit Quantum Heisenberg unitary/entanglement gate
+│   ├── crypto_z3_verifier.py     # Constant-time C11, 256-bit ModExp, ECDSA nonce & Z3 SMT gate
 │   └── long_horizon_verifier.py  # Long-Horizon Needle, REPL hygiene & Null-Space auditor
 ├── aethos_eval/
 │   ├── cli.py                    # PALAMEDES benchmark & policy-alignment CLI

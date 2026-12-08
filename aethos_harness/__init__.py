@@ -6,6 +6,8 @@ Provides:
 - Deterministic `AETHOS-ZK-V1` cryptographic execution receipts (`zk_receipt`)
 - Lean-4 4-Gate formal proof verification + `#print axioms` whitelist (`lean4_verifier`)
 - 5-Invariant multi-mode spectral 2D Navier-Stokes & strict `-Werror` C11 verification (`physics_verifier`)
+- 5-Invariant 2-qubit Quantum Heisenberg unitary/entanglement verification (`quantum_verifier`)
+- Constant-time C11, 256-bit ModExp, ECDSA reused-nonce recovery & Z3 SMT verification (`crypto_z3_verifier`)
 - Long-Horizon Needle, Agentic REPL hygiene & Null-Space spectral auditing (`long_horizon_verifier`)
 """
 
@@ -20,6 +22,12 @@ from .bdp_v1_codec import (
     encode_bdp,
     estimate_tokens,
     validate_bdp_frame,
+)
+from .crypto_z3_verifier import (
+    verify_constant_time_c11,
+    verify_ecdsa_reused_nonce_recovery,
+    verify_modexp_fn,
+    verify_z3_modular_system,
 )
 from .lean4_verifier import (
     ALLOWED_AXIOMS,
@@ -44,6 +52,14 @@ from .physics_verifier import (
     verify_navier_stokes_solver,
     verify_strict_c11_asan_ubsan,
 )
+from .quantum_verifier import (
+    build_heisenberg_2qubit_hamiltonian,
+    exact_unitary_propagator,
+    reference_quantum_evolve,
+    two_qubit_concurrence,
+    verify_pauli_commutators,
+    verify_quantum_propagator,
+)
 from .ram_warp_verifier import (
     VerificationResult,
     get_ram_warp_root,
@@ -57,7 +73,7 @@ from .zk_receipt import (
     verify_receipt,
 )
 
-__version__ = "3.0.0"
+__version__ = "3.1.0"
 
 __all__ = [
     "__version__",
@@ -87,6 +103,16 @@ __all__ = [
     "spectral_diagnostics",
     "verify_navier_stokes_solver",
     "verify_strict_c11_asan_ubsan",
+    "build_heisenberg_2qubit_hamiltonian",
+    "exact_unitary_propagator",
+    "reference_quantum_evolve",
+    "two_qubit_concurrence",
+    "verify_pauli_commutators",
+    "verify_quantum_propagator",
+    "verify_constant_time_c11",
+    "verify_ecdsa_reused_nonce_recovery",
+    "verify_modexp_fn",
+    "verify_z3_modular_system",
     "REPLAuditResult",
     "audit_repl_trace",
     "build_long_horizon_needle_prompt",
