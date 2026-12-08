@@ -1,4 +1,4 @@
-# AETHOS-PALAMEDES Evaluation & Deterministic Verification Harness (`aethos-eval-harness` v3.1.0)
+# AETHOS-PALAMEDES Evaluation & Deterministic Verification Harness (`aethos-eval-harness` v3.1.1)
 
 ```text
 // FULL SOVEREIGNTY · LOCAL PTY HARNESS — Zero-LLM-Bias Mechanical Verification for AETHOS-PALAMEDES
@@ -7,7 +7,7 @@
 > **Use the Luminia CLI (`luminia`) for Full Sovereignty.**
 > Keep your repositories 100% local while executing multi-step `<tool_call>` remediation, volatile RAM-Warp C11 ASan/UBSan & Pytest gates, BDP-v1 Telepathy (`-85.66%` tokens), Lean-4 4-Gate formal proof checks, 5-Invariant spectral Navier-Stokes verification, and Long-Horizon `>262K` YaRN missions.
 
-[![Version: 3.1.0](https://img.shields.io/badge/version-v3.1.0-blue.svg)](https://platform.luminiaproductions.com)
+[![Version: 3.1.1](https://img.shields.io/badge/version-v3.1.1-blue.svg)](https://platform.luminiaproductions.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Architecture: PALAMEDES](https://img.shields.io/badge/Architecture-PALAMEDES%20v2--Oracle-emerald)](https://platform.luminiaproductions.com)
 [![Verification: Zero-LLM-Bias](https://img.shields.io/badge/Verification-Lean4%20%7C%20NS--5Inv%20%7C%20RAM--Warp%20%7C%20ZK--V1-cyan)](https://platform.luminiaproductions.com)
@@ -23,7 +23,7 @@ Engineered under Luminia's **Unified 4-Lobe Bicameral 1-Brain Architecture** (*P
 Paste the setup block below into **Luminia CLI (`luminia`)**, **Antigravity CLI**, **OpenCode**, **Codex CLI**, or **Cursor** to configure the Sovereign API Gateway and run the full deterministic verification suite:
 
 ```text
-Set up Luminia AETHOS-PALAMEDES v3.0.0 (Sovereign Intelligence & Deterministic Verification Harness) in this environment:
+Set up Luminia AETHOS-PALAMEDES v3.1.1 (Sovereign Intelligence & Deterministic Verification Harness) in this environment:
 
 1. Configure the OpenAI-compatible Sovereign Gateway:
    - Base URL: https://api.luminiaproductions.com/v1
@@ -43,7 +43,7 @@ Set up Luminia AETHOS-PALAMEDES v3.0.0 (Sovereign Intelligence & Deterministic V
 
 ---
 
-## 🔬 What's New in `v3.1.0` (PALAMEDES / CERBERUS Edition)
+## 🔬 What's New in `v3.1.1` (PALAMEDES / CERBERUS Anti-GRPO-Cheat Edition)
 
 | Module | Deterministic Gate | What It Enforces (Zero LLM-as-a-Judge Bias) |
 | :--- | :--- | :--- |
@@ -110,7 +110,7 @@ git clone https://github.com/luminiaproductions-ai/aethos-eval-harness.git
 cd aethos-eval-harness
 pip install -e ".[dev]"
 
-# 1. Run the v3.0.0 self-check across all deterministic verifiers
+# 1. Run the v3.1.1 self-check across all deterministic verifiers
 python3 -m aethos_harness
 
 # 2. Run the full pytest verification + OPSEC hygiene suite
@@ -172,7 +172,7 @@ assert orth["passed"]
 ```text
 aethos-eval-harness/
 ├── aethos_harness/
-│   ├── __init__.py               # Public v3.0.0 API + verify_and_seal()
+│   ├── __init__.py               # Public v3.1.1 API + verify_and_seal()
 │   ├── __main__.py               # End-to-end CLI self-check across all 6 verifiers
 │   ├── bdp_v1_codec.py           # BDP-v1 Telepathy wire encoder/decoder
 │   ├── ram_warp_verifier.py      # Volatile /dev/shm C11 ASan/UBSan & Pytest gate

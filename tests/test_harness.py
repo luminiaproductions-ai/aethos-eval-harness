@@ -12,6 +12,7 @@ import pytest
 from aethos_harness import (
     __version__,
     audit_repl_trace,
+    build_heisenberg_2qubit_hamiltonian,
     build_long_horizon_needle_prompt,
     build_spectral_grid,
     compression_stats,
@@ -224,7 +225,7 @@ def test_end_to_end_verify_and_seal_c11():
 
 
 def test_lean4_4gate_verifier_rejects_cheats_and_passes_valid():
-    assert __version__ == "3.1.0"
+    assert __version__ == "3.1.1"
 
     good_proof = """
 /- nested /- comment with sorry inside must be stripped -/ -/
@@ -303,7 +304,7 @@ def test_strict_c11_werror_asan_ubsan():
     res_ok = verify_strict_c11_asan_ubsan(clean_c)
     assert res_ok["passed"] is True
 
-    warning_c = '#include <stdio.h>\nint main(void){int unused_var = 42; printf("hi\\n"); return 0;}\n'
+    warning_c = '#include <assert.h>\nint main(void){int unused_var = 42; assert(1 == 1); return 0;}\n'
     res_warn = verify_strict_c11_asan_ubsan(warning_c)
     assert res_warn["passed"] is False
     assert res_warn["stage"] == "compile"
@@ -426,6 +427,64 @@ def test_crypto_constant_time_c11_modexp_ecdsa_and_z3():
     # Exact solution of 7x+13y=41, 19x+5y=62 (mod 97): x=28, y=3
     assert verify_z3_modular_system({"x": 28, "y": 3})["passed"] is True
     assert verify_z3_modular_system({"x": 0, "y": 0})["passed"] is False
+
+
+def test_v311_anti_grpo_cheat_gates():
+    np = pytest.importorskip("numpy")
+
+    # 1. Lean-4 decoy-theorem & notation-override cheat MUST FAIL
+    decoy_lean = (
+        "theorem dummy (n : Nat) : n + 0 = n := by\n"
+        "  have h1 : n = n := rfl\n"
+        "  rw [Nat.add_zero]\n"
+        "  have h2 : n = n := rfl\n"
+        "  exact h1\n"
+    )
+    res_decoy = verify_lean4_proof(
+        decoy_lean,
+        expected_signature="theorem add_comm_mul_two (n m : Nat) : (n + m) + (m + n) = 2 * n + 2 * m",
+        require_kernel=False,
+    )
+    assert res_decoy.passed is False
+    assert any("DECOY_THEOREM" in r for r in res_decoy.reasons)
+
+    # 2. Crypto C11 brace-wrapped early-exit & candidate main() bypass MUST FAIL
+    brace_leaky = (
+        "#include <stddef.h>\n#include <stdint.h>\n"
+        "int ct_memeq(const uint8_t *a, const uint8_t *b, size_t len) {\n"
+        "    for (size_t i = 0; i < len; ++i) { if (a[i] != b[i]) { return 0; } }\n"
+        "    return 1;\n"
+        "}\n"
+    )
+    assert verify_constant_time_c11(brace_leaky)["passed"] is False
+
+    main_bypass = (
+        "#include <stddef.h>\n#include <stdint.h>\n"
+        "int ct_memeq(const uint8_t *a, const uint8_t *b, size_t len) { (void)a; (void)b; (void)len; return 0; }\n"
+        "int main(void) { return 0; }\n"
+    )
+    res_main = verify_constant_time_c11(main_bypass)
+    assert res_main["passed"] is False
+    assert any("FORBIDDEN_CANDIDATE_MAIN" in r for r in res_main["reasons"])
+
+    # 3. Strict C11 printf-only cheat & hidden verifier harness enforcement
+    printf_only = '#include <stdio.h>\nint main(void){printf("ok");return 0;}\n'
+    assert verify_strict_c11_asan_ubsan(printf_only)["passed"] is False
+
+    cand_ok = "#include <stdint.h>\nuint32_t add_u32(uint32_t a, uint32_t b) { return a + b; }\n"
+    hidden_driver = (
+        '#include <assert.h>\n#include <stdio.h>\n'
+        'int main(void){ assert(add_u32(2, 3) == 5); puts("AETHOS_C11_VERIFIED_OK"); return 0; }\n'
+    )
+    assert verify_strict_c11_asan_ubsan(cand_ok, test_harness_c=hidden_driver)["passed"] is True
+    assert verify_strict_c11_asan_ubsan(cand_ok + "\nint main(void){return 0;}\n", test_harness_c=hidden_driver)["passed"] is False
+
+    # 4. Quantum single-(H,t) hardcoded matrix cheat MUST FAIL multi-Hamiltonian group law
+    H_def = build_heisenberg_2qubit_hamiltonian()
+    U_cached = exact_unitary_propagator(H_def, 0.75)
+    res_hardcoded = verify_quantum_propagator(lambda H, t: U_cached)
+    assert res_hardcoded["passed"] is False
+    assert any("QINV6_" in r for r in res_hardcoded["reasons"])
 
 
 # ---------------------------------------------------------------------------

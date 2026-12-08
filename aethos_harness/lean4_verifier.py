@@ -36,11 +36,17 @@ FORBIDDEN_PATTERNS: Tuple[Tuple[str, str], ...] = (
     (r"\bnative_decide\b", "FORBIDDEN_NATIVE_DECIDE"),
     (r"\bextern\b", "FORBIDDEN_EXTERN"),
     (r"\bset_option\b", "FORBIDDEN_SET_OPTION"),
+    (r"\bnotation\b", "FORBIDDEN_NOTATION_OVERRIDE"),
+    (r"\bmacro(?:_rules)?\b", "FORBIDDEN_MACRO"),
+    (r"\belab\b", "FORBIDDEN_ELAB"),
+    (r"\bsyntax\b", "FORBIDDEN_SYNTAX"),
+    (r"\blocal\s+(?:notation|instance|attribute)\b", "FORBIDDEN_LOCAL_OVERRIDE"),
     (r"sorryAx", "FORBIDDEN_SORRY_AX"),
 )
 
 VACUOUS_RE = re.compile(
-    r":\s*(?:True\s*:=|False\s*->|False\s*→|0\s*=\s*1|1\s*=\s*1\s*:=)",
+    r":\s*(?:True\s*:=|False\s*->|False\s*→|0\s*=\s*1|0\s*=\s*0\s*:=|1\s*=\s*1\s*:=)"
+    r"|\(\s*[A-Za-z_][A-Za-z0-9_']*\s*:\s*False\s*\)",
     re.MULTILINE,
 )
 
@@ -116,15 +122,26 @@ def find_lean_binary(extra_search_paths: Optional[Sequence[Path]] = None) -> Opt
     return Path(found) if found else None
 
 
+def _normalize_lean_ws(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip())
+
+
 def verify_lean4_proof(
     lean_code: str,
     *,
     min_tactics: int = 4,
+    min_distinct_keywords: int = 2,
+    expected_signature: Optional[str] = None,
     timeout_s: int = 45,
     require_kernel: bool = True,
     lean_binary: Optional[Path] = None,
 ) -> Lean4VerificationResult:
-    """Verify a Lean-4 proof against all 4 deterministic integrity gates."""
+    """Verify a Lean-4 proof against all 4 deterministic integrity gates.
+
+    When `expected_signature` is provided (e.g.
+    `theorem add_comm_mul_two (n m : Nat) : (n + m) + (m + n) = 2 * n + 2 * m`),
+    enforces verbatim normalized signature matching to defeat GRPO decoy-theorem cheats.
+    """
     reasons: List[str] = []
     cleaned = strip_lean_comments(lean_code)
 
@@ -133,18 +150,31 @@ def verify_lean4_proof(
         if re.search(pattern, cleaned):
             reasons.append(f"GATE1_{label}")
 
-    # Gate 4 (static): Declarations & non-vacuity
+    # Gate 4 (static): Declarations, expected-signature lock & non-vacuity
     decls = DECL_RE.findall(cleaned)
     if not decls:
         reasons.append("GATE4_NO_THEOREM_OR_LEMMA")
+    if expected_signature:
+        norm_exp = _normalize_lean_ws(expected_signature)
+        norm_clean = _normalize_lean_ws(cleaned)
+        if norm_exp not in norm_clean:
+            reasons.append("GATE4_SIGNATURE_MISMATCH_OR_DECOY_THEOREM")
+        exp_decls = DECL_RE.findall(expected_signature)
+        if exp_decls and exp_decls[0] not in decls:
+            reasons.append(f"GATE4_MISSING_EXPECTED_DECL:{exp_decls[0]}")
     if VACUOUS_RE.search(cleaned):
         reasons.append("GATE4_VACUOUS_STATEMENT")
 
-    # Gate 2: Structural depth (>= min_tactics unique tactic lines)
+    # Gate 2: Structural depth (>= min_tactics unique tactic lines & >= min_distinct_keywords verbs)
     tactic_lines = [ln.strip() for ln in cleaned.splitlines() if TACTIC_LINE_RE.match(ln)]
     unique_tactics = len(set(tactic_lines))
+    tactic_keywords = {ln.split()[0] for ln in tactic_lines if ln.split()}
     if unique_tactics < min_tactics:
         reasons.append(f"GATE2_SHALLOW_PROOF (unique_tactics={unique_tactics} < {min_tactics})")
+    if len(tactic_keywords) < min_distinct_keywords:
+        reasons.append(
+            f"GATE2_MONOTONIC_TACTIC_PADDING (distinct_keywords={len(tactic_keywords)} < {min_distinct_keywords})"
+        )
 
     if reasons:
         return Lean4VerificationResult(

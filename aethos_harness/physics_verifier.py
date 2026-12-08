@@ -200,16 +200,44 @@ def verify_navier_stokes_solver(solve_fn: Callable[[Any, float, int, float], Any
 def verify_strict_c11_asan_ubsan(
     c_source: str,
     *,
+    test_harness_c: Optional[str] = None,
+    required_marker: str = "AETHOS_C11_VERIFIED_OK",
     extra_flags: Optional[List[str]] = None,
     timeout_s: int = 30,
 ) -> Dict[str, Any]:
-    """Compile and run a C11 source file under strict `-Werror` + ASan + UBSan."""
-    if "assert(" not in c_source and "printf(" not in c_source:
-        return {"passed": False, "stage": "static", "stderr": "Missing runtime assert/output verification"}
+    """Compile and run a C11 source file under strict `-Werror` + ASan + UBSan.
+
+    When `test_harness_c` is provided, rejects any candidate-supplied `main()`,
+    appends the verifier-owned hidden C11 test driver, and requires `required_marker`
+    on stdout (eliminating GRPO self-test / `printf("ok")` bypasses).
+    """
+    import re as _re
+
+    cleaned = _re.sub(r"/\*[\s\S]*?\*/", " ", c_source)
+    cleaned = _re.sub(r"//[^\n]*", " ", cleaned)
+    if test_harness_c is not None:
+        if _re.search(r"\bmain\s*\(", cleaned):
+            return {
+                "passed": False,
+                "stage": "static",
+                "reasons": ["C11_FORBIDDEN_CANDIDATE_MAIN"],
+                "stderr": "Candidate must not define main() when verifier test_harness_c is enforced.",
+            }
+        full_src = c_source.rstrip() + "\n\n" + test_harness_c.strip() + "\n"
+    else:
+        if "assert(" not in cleaned:
+            return {
+                "passed": False,
+                "stage": "static",
+                "reasons": ["C11_MISSING_RUNTIME_ASSERT"],
+                "stderr": "Missing runtime assert(...) verification",
+            }
+        full_src = c_source
+
     with tempfile.TemporaryDirectory(prefix="aethos_strict_c11_") as td:
         src = Path(td) / "cand.c"
         exe = Path(td) / "cand"
-        src.write_text(c_source, encoding="utf-8")
+        src.write_text(full_src, encoding="utf-8")
         cmd = [
             "gcc",
             "-std=c11",
@@ -226,13 +254,20 @@ def verify_strict_c11_asan_ubsan(
         ] + (extra_flags or [])
         comp = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
         if comp.returncode != 0:
-            return {"passed": False, "stage": "compile", "stderr": comp.stderr[-1500:]}
+            return {
+                "passed": False,
+                "stage": "compile",
+                "reasons": ["C11_COMPILE_FAIL"],
+                "stderr": comp.stderr[-1500:],
+            }
         run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=timeout_s)
-        if run.returncode != 0 or "runtime error:" in run.stderr or "AddressSanitizer" in run.stderr:
+        marker_ok = True if test_harness_c is None else (required_marker in run.stdout)
+        if run.returncode != 0 or not marker_ok or "runtime error:" in run.stderr or "AddressSanitizer" in run.stderr:
             return {
                 "passed": False,
                 "stage": "run",
+                "reasons": ["C11_RUNTIME_OR_MARKER_FAIL"],
                 "stdout": run.stdout[-1000:],
                 "stderr": run.stderr[-1500:],
             }
-        return {"passed": True, "stage": "pass", "stdout": run.stdout[-1000:]}
+        return {"passed": True, "stage": "pass", "reasons": [], "stdout": run.stdout[-1000:]}

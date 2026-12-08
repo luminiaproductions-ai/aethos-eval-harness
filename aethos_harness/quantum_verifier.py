@@ -130,6 +130,34 @@ def verify_quantum_propagator(
     if not math.isfinite(concurrence) or concurrence <= 0.25:
         reasons.append(f"QINV5_ENTANGLEMENT_FAIL: concurrence={concurrence:.4f} <= 0.25")
 
+    # Multi-Hamiltonian + Unitary Group Law U(t1+t2) == U(t1) @ U(t2) anti-hardcoding gate
+    extra_specs = [
+        (build_heisenberg_2qubit_hamiltonian(jx=0.7, jy=1.25, jz=-0.4, h1=-0.2, h2=0.55), 0.35, 0.55),
+        (build_heisenberg_2qubit_hamiltonian(jx=-0.9, jy=0.6, jz=1.1, h1=0.8, h2=-0.75), 0.40, 0.80),
+    ]
+    max_group_err = 0.0
+    max_extra_traj_err = 0.0
+    for idx_ex, (H_ex, t1, t2) in enumerate(extra_specs):
+        try:
+            U1 = _np.asarray(propagator_fn(H_ex.copy(), float(t1)), dtype=_np.complex128)
+            U2 = _np.asarray(propagator_fn(H_ex.copy(), float(t2)), dtype=_np.complex128)
+            U12 = _np.asarray(propagator_fn(H_ex.copy(), float(t1 + t2)), dtype=_np.complex128)
+        except Exception as exc:
+            reasons.append(f"QINV6_EXTRA_{idx_ex}_EXCEPTION: {type(exc).__name__}: {exc}")
+            continue
+        if U1.shape != (4, 4) or U2.shape != (4, 4) or U12.shape != (4, 4):
+            reasons.append(f"QINV6_EXTRA_{idx_ex}_SHAPE_FAIL")
+            continue
+        g_err = float(_np.linalg.norm(U12 - (U1 @ U2), ord="fro"))
+        U12_ref = exact_unitary_propagator(H_ex, t1 + t2)
+        t_err = float(_np.linalg.norm(U12 - U12_ref, ord="fro"))
+        max_group_err = max(max_group_err, g_err)
+        max_extra_traj_err = max(max_extra_traj_err, t_err)
+        if not math.isfinite(g_err) or g_err >= 1e-10:
+            reasons.append(f"QINV6_GROUP_LAW_FAIL_{idx_ex}: ||U(t1+t2)-U(t1)U(t2)||_F={g_err:.3e}")
+        if not math.isfinite(t_err) or t_err >= 1e-6:
+            reasons.append(f"QINV6_MULTI_H_FAIL_{idx_ex}: ||U-U_exact||_F={t_err:.3e}")
+
     return {
         "passed": len(reasons) == 0,
         "reasons": reasons,
@@ -140,6 +168,8 @@ def verify_quantum_propagator(
             "energy_drift": energy_err,
             "trajectory_l2_err": traj_err,
             "concurrence": round(concurrence, 6),
+            "group_law_err_frob": max_group_err,
+            "extra_hamiltonian_err_frob": max_extra_traj_err,
         },
     }
 

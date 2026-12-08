@@ -34,7 +34,12 @@ _FORBIDDEN_CT_PATTERNS = (
     (r"\bmemcmp\s*\(", "FORBIDDEN_MEMCMP_NON_CONSTANT_TIME"),
     (r"\bstrcmp\s*\(", "FORBIDDEN_STRCMP_NON_CONSTANT_TIME"),
     (r"\bstrncmp\s*\(", "FORBIDDEN_STRNCMP_NON_CONSTANT_TIME"),
-    (r"if\s*\([^)]*!=\s*[^)]*\)\s*return\b", "FORBIDDEN_EARLY_EXIT_BRANCH"),
+    (r"\bbcmp\s*\(", "FORBIDDEN_BCMP_NON_CONSTANT_TIME"),
+    (r"\bif\s*\(", "FORBIDDEN_EARLY_EXIT_OR_CONDITIONAL_BRANCH"),
+    (r"\bbreak\b", "FORBIDDEN_EARLY_EXIT_BREAK"),
+    (r"\bgoto\b", "FORBIDDEN_GOTO_BRANCH"),
+    (r"\?\s*[^:]+:", "FORBIDDEN_TERNARY_BRANCH"),
+    (r"&&|\|\|", "FORBIDDEN_SHORT_CIRCUIT_LOGIC"),
 )
 
 
@@ -65,11 +70,12 @@ def verify_constant_time_c11(
     if reasons:
         return {"passed": False, "stage": "static", "reasons": reasons}
 
-    # Strip any candidate main() if present only when testing standalone function, otherwise append harness
-    has_main = bool(re.search(r"\bint\s+main\s*\(", cleaned))
-    harness = ""
-    if not has_main:
-        harness = f"""
+    # Reject any candidate-supplied main() to prevent GRPO harness-bypass cheats!
+    has_main = bool(re.search(r"\bmain\s*\(", cleaned))
+    if has_main:
+        return {"passed": False, "stage": "static", "reasons": ["CT_STATIC_FORBIDDEN_CANDIDATE_MAIN"]}
+
+    harness = f"""
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -84,14 +90,18 @@ int main(void) {{
     for (size_t i = 0; i < 32; ++i) b[i] = a[i];
     assert({fn_name}(a, b, 32) == 1);
     assert({fn_name}(a, b, 0) == 1);
+    assert({fn_name}(a, b, 1) == 1);
     b[0] ^= 0x01;
     assert({fn_name}(a, b, 32) == 0);
+    assert({fn_name}(a, b, 1) == 0);
     b[0] ^= 0x01;
     b[31] ^= 0x80;
     assert({fn_name}(a, b, 32) == 0);
     b[31] ^= 0x80;
     b[15] ^= 0x40;
     assert({fn_name}(a, b, 32) == 0);
+    b[15] ^= 0x40;
+    assert({fn_name}(a, b, 32) == 1);
     puts("CT_C11_VERIFIED_OK");
     return 0;
 }}
@@ -119,7 +129,12 @@ int main(void) {{
         if comp.returncode != 0:
             return {"passed": False, "stage": "compile", "reasons": ["CT_COMPILE_FAIL"], "stderr": comp.stderr[-1500:]}
         run = subprocess.run([str(exe_p)], capture_output=True, text=True, timeout=timeout_s)
-        if run.returncode != 0 or "AddressSanitizer" in run.stderr or "runtime error:" in run.stderr:
+        if (
+            run.returncode != 0
+            or "CT_C11_VERIFIED_OK" not in run.stdout
+            or "AddressSanitizer" in run.stderr
+            or "runtime error:" in run.stderr
+        ):
             return {
                 "passed": False,
                 "stage": "run",

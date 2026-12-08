@@ -1,4 +1,4 @@
-"""AETHOS-PALAMEDES v3.0.0 Deterministic Execution & Scientific Verification Harness.
+"""AETHOS-PALAMEDES v3.1.1 Deterministic Execution & Scientific Verification Harness.
 
 Provides:
 - BDP-v1 Telepathy Wire encoding/decoding (`bdp_v1_codec`)
@@ -73,7 +73,7 @@ from .zk_receipt import (
     verify_receipt,
 )
 
-__version__ = "3.1.0"
+__version__ = "3.1.1"
 
 __all__ = [
     "__version__",
