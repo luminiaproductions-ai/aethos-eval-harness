@@ -1,9 +1,12 @@
-"""AETHOS Symbiosis v2.1 Deterministic Execution Harness.
+"""AETHOS-PALAMEDES v3.0.0 Deterministic Execution & Scientific Verification Harness.
 
 Provides:
 - BDP-v1 Telepathy Wire encoding/decoding (`bdp_v1_codec`)
 - Volatile RAM-Warp C11 ASan/UBSan & Python Pytest verification (`ram_warp_verifier`)
 - Deterministic `AETHOS-ZK-V1` cryptographic execution receipts (`zk_receipt`)
+- Lean-4 4-Gate formal proof verification + `#print axioms` whitelist (`lean4_verifier`)
+- 5-Invariant multi-mode spectral 2D Navier-Stokes & strict `-Werror` C11 verification (`physics_verifier`)
+- Long-Horizon Needle, Agentic REPL hygiene & Null-Space spectral auditing (`long_horizon_verifier`)
 """
 
 from __future__ import annotations
@@ -18,6 +21,29 @@ from .bdp_v1_codec import (
     estimate_tokens,
     validate_bdp_frame,
 )
+from .lean4_verifier import (
+    ALLOWED_AXIOMS,
+    Lean4VerificationResult,
+    find_lean_binary,
+    strip_lean_comments,
+    verify_lean4_proof,
+)
+from .long_horizon_verifier import (
+    REPLAuditResult,
+    audit_repl_trace,
+    build_long_horizon_needle_prompt,
+    compute_erank_ratio,
+    verify_needle_recall,
+    verify_nullspace_orthogonality,
+)
+from .physics_verifier import (
+    build_spectral_grid,
+    multimode_vorticity_ic,
+    reference_navier_stokes_solver,
+    spectral_diagnostics,
+    verify_navier_stokes_solver,
+    verify_strict_c11_asan_ubsan,
+)
 from .ram_warp_verifier import (
     VerificationResult,
     get_ram_warp_root,
@@ -31,7 +57,7 @@ from .zk_receipt import (
     verify_receipt,
 )
 
-__version__ = "2.1.0"
+__version__ = "3.0.0"
 
 __all__ = [
     "__version__",
@@ -50,6 +76,23 @@ __all__ = [
     "generate_receipt",
     "verify_receipt",
     "verify_and_seal",
+    "ALLOWED_AXIOMS",
+    "Lean4VerificationResult",
+    "find_lean_binary",
+    "strip_lean_comments",
+    "verify_lean4_proof",
+    "build_spectral_grid",
+    "multimode_vorticity_ic",
+    "reference_navier_stokes_solver",
+    "spectral_diagnostics",
+    "verify_navier_stokes_solver",
+    "verify_strict_c11_asan_ubsan",
+    "REPLAuditResult",
+    "audit_repl_trace",
+    "build_long_horizon_needle_prompt",
+    "compute_erank_ratio",
+    "verify_needle_recall",
+    "verify_nullspace_orthogonality",
 ]
 
 

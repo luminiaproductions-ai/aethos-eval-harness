@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aethos-eval-harness"
-version = "2.1.0"
+version = "3.0.0"
 authors = [{ name = "Luminia Sovereign Systems", email = "research@luminiaproductions.com" }]
-description = "AETHOS Symbiosis v2.1 Deterministic Execution Harness (BDP-v1 Codec, RAM-Warp ASan/Pytest Gate, AETHOS-ZK-V1 Receipts) & Sovereign Evaluation Suite"
+description = "AETHOS-PALAMEDES v3.0.0 Deterministic Execution & Scientific Verification Harness (BDP-v1, RAM-Warp ASan/Pytest, AETHOS-ZK-V1, Lean-4 4-Gate, 5-Invariant Navier-Stokes, Long-Horizon & Null-Space Auditors)"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
@@ -15,8 +15,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+science = [
+    "numpy>=1.24.0",
+]
 dev = [
     "pytest>=7.0.0",
+    "numpy>=1.24.0",
 ]
 
 [project.scripts]

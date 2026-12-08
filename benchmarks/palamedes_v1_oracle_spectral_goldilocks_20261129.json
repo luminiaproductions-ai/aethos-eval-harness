@@ -1,0 +1,72 @@
+{
+  "schema_version": "3.0.0",
+  "benchmark_id": "palamedes_v1_oracle_spectral_goldilocks_20261129",
+  "recorded_date": "2026-11-29",
+  "family": "AETHOS-PALAMEDES v1-Oracle",
+  "architecture": "Unified 4-Lobe Bicameral 1-Brain (Pure 16-Bit BF16 + FP64 QR-SVD Null-Space Fusion)",
+  "policy_posture": [
+    "Zero Cloud Censorship",
+    "Zero Third-Party Prompt Filtering",
+    "Sovereign Policy-Aligned Execution"
+  ],
+  "fusion_invariants": {
+    "precision": "BF16 training + FP64 QR-SVD null-space projection",
+    "cosine_layer_taper_floor": 0.08,
+    "oracle_branch_tau_cap": 0.06,
+    "orthogonality_threshold_frob": 1e-06,
+    "all_lobes_goldilocks_pass": true
+  },
+  "lobes": {
+    "palamedes_edge_scribe_lobe": {
+      "status": "PASS",
+      "frob_mean": 0.13732,
+      "frob_max": 0.25746,
+      "erank_over_r_mean": 0.78368,
+      "erank_over_r_min": 0.56384,
+      "r90_over_r_mean": 0.50757,
+      "top1_mean": 0.17681,
+      "max_orthogonality_leak_frob": 4.6718877655393953e-08,
+      "cortex_band_fraction": [0.25, 0.85]
+    },
+    "palamedes_judge_vision_lobe": {
+      "status": "PASS",
+      "frob_mean": 0.15197,
+      "frob_max": 0.25017,
+      "erank_over_r_mean": 0.7209,
+      "erank_over_r_min": 0.56427,
+      "r90_over_r_mean": 0.38696,
+      "top1_mean": 0.20757,
+      "max_orthogonality_leak_frob": 3.965992334542534e-08,
+      "vision_merger_preserved": true,
+      "cortex_band_fraction": [0.25, 0.85]
+    },
+    "palamedes_forge_lobe": {
+      "status": "PASS",
+      "frob_mean": 0.21515,
+      "frob_max": 0.34,
+      "erank_over_r_mean": 0.73569,
+      "erank_over_r_min": 0.56344,
+      "r90_over_r_mean": 0.41882,
+      "top1_mean": 0.20358,
+      "max_orthogonality_leak_frob": 3.7112585005161236e-08,
+      "cortex_band_fraction": [0.25, 0.85]
+    },
+    "palamedes_strategist_lobe": {
+      "status": "PASS",
+      "frob_mean": 0.12614,
+      "frob_max": 0.2636,
+      "erank_over_r_mean": 0.69368,
+      "erank_over_r_min": 0.58,
+      "r90_over_r_mean": 0.33652,
+      "top1_mean": 0.23129,
+      "max_orthogonality_leak_frob": 2.2209289340935356e-07,
+      "cortex_band_fraction": [0.25, 0.85]
+    }
+  },
+  "summary": {
+    "lobes_verified": 4,
+    "lobes_passed": 4,
+    "worst_orthogonality_leak_frob": 2.2209289340935356e-07,
+    "mean_erank_over_r": 0.73349
+  }
+}
