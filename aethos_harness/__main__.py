@@ -166,7 +166,7 @@ def main() -> int:
     ec_res = verify_ecdsa_reused_nonce_recovery(
         lambda z1, z2, r, s1, s2, n: ((s1 * (((z1 - z2) * pow(s1 - s2, -1, n)) % n) - z1) * pow(r, -1, n)) % n
     )
-    z3_res = verify_z3_modular_system({"x": 54, "y": 82})
+    z3_res = verify_z3_modular_system({"x": 28, "y": 3})
     crypto_ok = ct_res["passed"] and me_res["passed"] and ec_res["passed"] and z3_res["passed"]
     print(
         f"[7] Crypto & Z3   : passed={crypto_ok} ct_c11={ct_res['passed']} modexp={me_res['passed']} "

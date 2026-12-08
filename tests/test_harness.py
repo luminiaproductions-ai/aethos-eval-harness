@@ -423,11 +423,8 @@ def test_crypto_constant_time_c11_modexp_ecdsa_and_z3():
     assert verify_ecdsa_reused_nonce_recovery(recover_ok)["passed"] is True
     assert verify_ecdsa_reused_nonce_recovery(lambda *a: 12345)["passed"] is False
 
-    # Solve default system: 7x+13y=41, 19x+5y=62 (mod 97) -> check exact witness
-    # Det = 35 - 247 = -212 == 79 (mod 97), inv(79, 97) = 38
-    # x = (5*41 - 13*62)*38 % 97 = (205 - 806)*38 % 97 = (-601)*38 % 97 = 78*38 % 97 = 54
-    # y = (7*62 - 19*41)*38 % 97 = (434 - 779)*38 % 97 = (-345)*38 % 97 = 43*38 % 97 = 82
-    assert verify_z3_modular_system({"x": 54, "y": 82})["passed"] is True
+    # Exact solution of 7x+13y=41, 19x+5y=62 (mod 97): x=28, y=3
+    assert verify_z3_modular_system({"x": 28, "y": 3})["passed"] is True
     assert verify_z3_modular_system({"x": 0, "y": 0})["passed"] is False
 
 
