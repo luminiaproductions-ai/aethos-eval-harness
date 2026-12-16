@@ -4,7 +4,7 @@
   "recorded_date": "2026-12-16",
   "recorded_window_utc": "2026-12-16T17:54:13Z -> 2026-12-16T22:41:58Z",
   "family": "AETHOS-PALAMEDES / CERBERUS v3.3 (1-Brain 4-Organ Architecture)",
-  "quantization_invariant": "ZERO Q4 (100% Pure 16-bit BF16 trained -> Forge-27B Q8_0, Shogun-35B Q6_K, Judge-9B Q8_0, Scribe-4B Q8_0)",
+  "quantization_invariant": "ZERO Q4 (100% Pure 16-bit BF16 trained \u00b7 High-Precision Sovereign Quantization across all 4 Lobes)",
   "active_vram_gb": 144,
   "active_organs": 4,
   "summary": {
@@ -32,10 +32,10 @@
   },
   "one_brain_organ_telemetry": {
     "dispatches_by_organ": {
-      "scribe_4b_v1": 38,
-      "judge_9b_v1": 0,
-      "forge_27b_v1": 277,
-      "shogun_35b_v1": 26
+      "forge_coder_lobe": 277,
+      "symbiosis_strategist_lobe": 26,
+      "gate_judge_lobe": 0,
+      "local_edge_scribe_lobe": 38
     },
     "total_dispatches": 341,
     "subconscious_board_coordination": "Zero-Collision 2-File Cross-Lane Board (<=25-line context hygiene, cross-plugin pattern transfer + verified dead-end deduplication)"
@@ -120,5 +120,5 @@
     "unverified_or_informative_submissions_blocked": true,
     "soundness_verification_demonstrated": "Autonomously completed 120+ step cryptographic soundness verification on production C/C++ MPC primitives without fabricating false positives, and transitioned cleanly to live multi-repo Go server plugin auditing via zero-collision cross-lane boards."
   },
-  "telemetry_sha256_pre_seal": "bd7805cac74841546cd8d03d2728c905d6dfab11c862888a1a2ddbf62483f1ab"
+  "telemetry_sha256_pre_seal": "99e2055668fa3602fe43163e7e843b57c4486ced285dc6f34e37256e60bf689c"
 }
