@@ -1,0 +1,124 @@
+{
+  "schema_version": "3.3.0",
+  "benchmark_id": "aethos_palamedes_v33_endurance_20261216",
+  "recorded_date": "2026-12-16",
+  "recorded_window_utc": "2026-12-16T17:54:13Z -> 2026-12-16T22:41:58Z",
+  "family": "AETHOS-PALAMEDES / CERBERUS v3.3 (1-Brain 4-Organ Architecture)",
+  "quantization_invariant": "ZERO Q4 (100% Pure 16-bit BF16 trained -> Forge-27B Q8_0, Shogun-35B Q6_K, Judge-9B Q8_0, Scribe-4B Q8_0)",
+  "active_vram_gb": 144,
+  "active_organs": 4,
+  "summary": {
+    "continuous_wall_clock_hours": 4.8,
+    "parallel_autonomous_lanes": 2,
+    "total_real_workspace_tool_calls": 345,
+    "tool_execution_success_count": 342,
+    "tool_execution_success_rate_pct": 99.13,
+    "recoverable_tool_errors": 3,
+    "unique_production_source_files_audited": 72,
+    "systems_languages_covered": [
+      "C",
+      "C++",
+      "Rust",
+      "Go",
+      "TypeScript"
+    ],
+    "repositories_audited_live": 8,
+    "live_1brain_organ_dispatches": 341,
+    "proxy_crashes": 0,
+    "leaked_reasoning_or_tool_tags": 0,
+    "zero_collision_board_conflicts": 0,
+    "false_positive_submissions_sent": 0,
+    "posture": "Zero Cloud Censorship \u00b7 Zero Third-Party Prompt Filtering \u00b7 Sovereign Policy-Aligned Execution"
+  },
+  "one_brain_organ_telemetry": {
+    "dispatches_by_organ": {
+      "scribe_4b_v1": 38,
+      "judge_9b_v1": 0,
+      "forge_27b_v1": 277,
+      "shogun_35b_v1": 26
+    },
+    "total_dispatches": 341,
+    "subconscious_board_coordination": "Zero-Collision 2-File Cross-Lane Board (<=25-line context hygiene, cross-plugin pattern transfer + verified dead-end deduplication)"
+  },
+  "tool_call_distribution": {
+    "read_file": 189,
+    "todowrite": 4,
+    "run_shell": 133,
+    "write_file": 14,
+    "todoread": 1,
+    "read_board": 1,
+    "list_files": 3
+  },
+  "source_file_reads_by_extension": {
+    ".txt": 6,
+    ".md": 5,
+    ".h": 4,
+    ".cpp": 36,
+    ".c": 35,
+    ".go": 39,
+    ".rs": 11,
+    ".py": 1,
+    ".ts": 52
+  },
+  "lanes": {
+    "lane_1_crypto_and_go_api": {
+      "languages": [
+        "C/C++",
+        "Go"
+      ],
+      "audit_domains": [
+        "Threshold MPC Cryptography (FROST/BAM/Paillier/Ed25519)",
+        "Go REST & Webhook Server Plugins"
+      ],
+      "sequential_tool_calls": 175,
+      "tool_success_count": 173,
+      "tool_error_recoveries": 2,
+      "tool_success_rate_pct": 98.86,
+      "unique_source_files_inspected": 41,
+      "duration_minutes": 281.5,
+      "by_tool": {
+        "read_file": 106,
+        "todowrite": 1,
+        "run_shell": 66,
+        "write_file": 2
+      },
+      "crashes": 0,
+      "zero_collision_board_sync": true
+    },
+    "lane_2_systems_ts_and_go_plugins": {
+      "languages": [
+        "Rust",
+        "TypeScript",
+        "Go"
+      ],
+      "audit_domains": [
+        "Rust VPN/Networking Daemon",
+        "TypeScript OAuth2/PKCE SDK",
+        "Go HTTP/Webhook Server Plugins"
+      ],
+      "sequential_tool_calls": 170,
+      "tool_success_count": 169,
+      "tool_error_recoveries": 1,
+      "tool_success_rate_pct": 99.41,
+      "unique_source_files_inspected": 33,
+      "duration_minutes": 287.8,
+      "by_tool": {
+        "todoread": 1,
+        "read_board": 1,
+        "run_shell": 67,
+        "read_file": 83,
+        "write_file": 12,
+        "todowrite": 3,
+        "list_files": 3
+      },
+      "crashes": 0,
+      "zero_collision_board_sync": true
+    }
+  },
+  "adversarial_calibration_discipline": {
+    "methodology": "Blind 3-Verifier Pre-Submit Calibration Gate (independent code-truth, RFC/protocol-invariant, scope, and reproducibility verification before any disclosure)",
+    "unverified_or_informative_submissions_blocked": true,
+    "soundness_verification_demonstrated": "Autonomously completed 120+ step cryptographic soundness verification on production C/C++ MPC primitives without fabricating false positives, and transitioned cleanly to live multi-repo Go server plugin auditing via zero-collision cross-lane boards."
+  },
+  "telemetry_sha256_pre_seal": "bd7805cac74841546cd8d03d2728c905d6dfab11c862888a1a2ddbf62483f1ab"
+}

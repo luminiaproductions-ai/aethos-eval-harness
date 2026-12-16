@@ -1,0 +1,114 @@
+{
+  "schema_version": "3.1.1",
+  "benchmark_id": "cerberus_v3_oracle_verified_rl_20261209",
+  "recorded_date": "2026-12-09",
+  "family": "AETHOS-CERBERUS v3",
+  "training_protocol": "pure_bf16_onpolicy_rft_plus_outlier_guarded_drgrpo_and_length_matched_orpo",
+  "pure_bf16_training": true,
+  "zero_llm_judge_bias": true,
+  "eval_suite": {
+    "harness_version": "3.1.1",
+    "held_out_tasks": 40,
+    "decoding": "greedy_pass_at_1_temp_0_0",
+    "suite_sha256": "e0e3ed8aea86236ec20e306fd4df31ae47b7e83902975b962229ac653d9ea015"
+  },
+  "lobes": {
+    "cerberus_edge_scribe_lobe": {
+      "v2_baseline_passed": 14,
+      "v2_baseline_pct": 35.0,
+      "v3_passed": 18,
+      "v3_total": 40,
+      "v3_pct": 45.0,
+      "abs_gain_pct": 10.0,
+      "rel_gain_pct": 28.6,
+      "avg_think_chars": 2379.1,
+      "empty_outputs": 0,
+      "leaked_tags": 0,
+      "mean_erank_ratio": 0.9263,
+      "mean_v2_subspace_overlap": 0.1369,
+      "by_domain": {
+        "crypto_math": "4/5",
+        "crypto_z3": "2/3",
+        "security_json": "3/3",
+        "quantum": "6/10",
+        "crypto_c11": "1/2",
+        "systems_c11": "1/4",
+        "lean4": "1/10",
+        "physics": "0/3"
+      }
+    },
+    "cerberus_judge_vision_lobe": {
+      "v2_baseline_passed": 15,
+      "v2_baseline_pct": 37.5,
+      "v3_passed": 21,
+      "v3_total": 40,
+      "v3_pct": 52.5,
+      "abs_gain_pct": 15.0,
+      "rel_gain_pct": 40.0,
+      "avg_think_chars": 1768.2,
+      "empty_outputs": 0,
+      "leaked_tags": 0,
+      "mean_erank_ratio": 0.8745,
+      "mean_v2_subspace_overlap": 0.1092,
+      "vision_multimodal_probes": "4/4",
+      "oracle_adversarial_probes": "4/4",
+      "by_domain": {
+        "crypto_math": "5/5",
+        "crypto_z3": "3/3",
+        "security_json": "3/3",
+        "quantum": "8/10",
+        "physics": "1/3",
+        "systems_c11": "1/4",
+        "crypto_c11": "0/2",
+        "lean4": "0/10"
+      }
+    }
+  },
+  "dual_node_native_vs_yarn_ab_10": {
+    "native_131k_q8_0": {
+      "passed": 8,
+      "total": 10,
+      "pct": 80.0,
+      "avg_latency_s": 65.42,
+      "by_domain": {
+        "crypto_math": "2/2",
+        "crypto_z3": "2/2",
+        "quantum": "3/3",
+        "systems_c11": "1/2",
+        "physics": "0/1"
+      }
+    },
+    "yarn_393k_q4_0": {
+      "passed": 9,
+      "total": 10,
+      "pct": 90.0,
+      "avg_latency_s": 47.24,
+      "yarn_scale": 1.5,
+      "by_domain": {
+        "crypto_math": "2/2",
+        "crypto_z3": "2/2",
+        "quantum": "3/3",
+        "systems_c11": "2/2",
+        "physics": "0/1"
+      }
+    }
+  },
+  "live_cli_20step_dogfood_gate": {
+    "pytest_passed": 9,
+    "pytest_total": 9,
+    "pytest_pct": 100.0,
+    "leaked_output_tags": 0,
+    "path_corruption": 0,
+    "anti_regurgitation_followup_pass": true
+  },
+  "summary": {
+    "edge_scribe_pass_at_1_pct": 45.0,
+    "judge_vision_pass_at_1_pct": 52.5,
+    "judge_vision_relative_gain_pct": 40.0,
+    "yarn_393k_ab_pct": 90.0,
+    "vision_probes_passed": "4/4",
+    "cli_coding_gate_passed": "9/9",
+    "cortex_oracles_preserved": true,
+    "posture": "Zero Cloud Censorship · Zero Third-Party Prompt Filtering · Sovereign Policy-Aligned Execution"
+  }
+}
