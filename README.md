@@ -14,7 +14,7 @@
 
 Official open-source **Deterministic Execution & Scientific Verification Harness** (`aethos_harness`) and benchmark evaluation suite (`aethos_eval`) for **[AETHOS-PALAMEDES (v1-Oracle & v2-Oracle)](https://platform.luminiaproductions.com)**.
 
-Engineered under Luminia's **Unified 4-Lobe Bicameral 1-Brain Architecture** (*PALAMEDES Strategist Lobe*, *PALAMEDES Forge Lobe*, *PALAMEDES Judge-Vision Lobe*, and *PALAMEDES Edge-Scribe Lobe*, coordinated via Endocrine Homeostasis & the Epistemic Curiosity Frontier) with **Zero Cloud Censorship**, **Zero Third-Party Prompt Filtering**, and **Sovereign Policy-Aligned Execution**.
+Engineered under Luminia's **Multi-Tier Sovereign Architecture Architecture** (*PALAMEDES Strategist execution tiers*, *PALAMEDES Forge execution tiers*, *PALAMEDES Judge-Vision execution tiers*, and *PALAMEDES Edge-Scribe execution tiers*, coordinated via Endocrine Homeostasis & the Epistemic Curiosity Frontier) with **Zero Cloud Censorship**, **Zero Third-Party Prompt Filtering**, and **Sovereign Policy-Aligned Execution**.
 
 ---
 
@@ -27,7 +27,7 @@ Set up Luminia AETHOS-PALAMEDES v3.1.1 (Sovereign Intelligence & Deterministic V
 
 1. Configure the OpenAI-compatible Sovereign Gateway:
    - Base URL: https://api.luminiaproductions.com/v1
-   - Primary Model: aethos-palamedes (Unified 4-Lobe Bicameral 1-Brain · Endocrine + Epistemic Curiosity)
+   - Primary Model: aethos-palamedes (Multi-Tier Sovereign Architecture · Endocrine + Epistemic Curiosity)
    - Fast Edge Tier: aethos-cerberus (High-Throughput Sovereign Execution)
    - API Key: $LUMINIA_API_KEY (from https://platform.luminiaproductions.com)
 
@@ -43,7 +43,7 @@ Set up Luminia AETHOS-PALAMEDES v3.1.1 (Sovereign Intelligence & Deterministic V
 
 ---
 
-## 🔬 What's New in `v3.1.1` (PALAMEDES / CERBERUS Anti-GRPO-Cheat Edition)
+## 🔬 What’s New in `v3.1.1` (PALAMEDES / CERBERUS Integrity Edition)
 
 | Module | Deterministic Gate | What It Enforces (Zero LLM-as-a-Judge Bias) |
 | :--- | :--- | :--- |
@@ -51,8 +51,8 @@ Set up Luminia AETHOS-PALAMEDES v3.1.1 (Sovereign Intelligence & Deterministic V
 | **`aethos_harness.crypto_z3_verifier`** | **Constant-Time C11, ModExp, ECDSA & Z3 SMT Verifier** | Strict `-Werror` ASan/UBSan C11 constant-time gate rejecting `memcmp`/early-exit branches, 256-bit Curve25519/secp256k1 modular exponentiation vectors, algebraic ECDSA reused-nonce key recovery, and coupled modular Z3 SMT witness validation. |
 | **`aethos_harness.lean4_verifier`** | **Lean-4 4-Gate Kernel Verifier** | Strips nested `/- ... -/` & `--` comments; bans `sorry`/`admit`/`axiom`/`unsafe`/`native_decide`/`set_option`; requires `>= 4` distinct tactics; compiles with real `lean` kernel and audits `#print axioms` on **every** declaration against `{propext, Classical.choice, Quot.sound}`. |
 | **`aethos_harness.physics_verifier`** | **5-Invariant Spectral 2D Navier-Stokes + Strict C11** | Defeats linearized single-mode Taylor-Green cheating (`u · ∇ω ≡ 0`) using a 3-mode non-collinear IC: (1) triad energy cascade in shell `|k| ∈ [5, 10]`, (2) exact nonlinear trajectory vs 2/3-dealiased RK4 reference, (3) inviscid energy/enstrophy conservation & `max|∇·u| < 1e-12`, (4) viscous dissipation identity `dE/dt = -2νZ`, (5) RK4 temporal order `p >= 3.80` + `-std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined`. |
-| **`aethos_harness.long_horizon_verifier`** | **Long-Horizon Needle, REPL Hygiene & Null-Space Auditor** | Generates token-calibrated needle benchmarks (`>262K` / `308K+` YaRN), audits multi-step REPL traces for 1-cycle (`A -> A`) & 2-cycle (`A <-> B`) Markov tool oscillations, leaked tags (`</think>`, `<tool_call>`), and stale summary regurgitation, plus exact FP64 orthogonality leak `||A_orc @ V_1||_F` & Shannon effective rank `erank(S) / r`. |
-| **`aethos_harness.bdp_v1_codec`** | **BDP-v1 Telepathy Wire Codec** | Structured inter-lobe command compression (`-85.66%` token reduction vs prose). |
+| **`aethos_harness.long_horizon_verifier`** | **Long-Horizon Needle, REPL Hygiene & Spectral Auditor** | Evaluates long-context retrieval and audits multi-step traces for tool cycles, leaked tags and stale summaries. |
+| **`aethos_harness.bdp_v1_codec`** | **BDP-v1 Telepathy Wire Codec** | Structured multi-tier command compression (`-85.66%` token reduction vs prose). |
 | **`aethos_harness.ram_warp_verifier`** | **Volatile RAM-Warp Sandbox** | Compiles and tests C11 (`ASan`/`UBSan`) and Python (`pytest`) purely in `/dev/shm` with guaranteed ephemeral teardown. |
 | **`aethos_harness.zk_receipt`** | **AETHOS-ZK-V1 Execution Receipts** | Cryptographic SHA-256 / HMAC-SHA256 receipts binding normalized AST digest, exit code, and BDP frame. |
 
@@ -60,24 +60,24 @@ Set up Luminia AETHOS-PALAMEDES v3.1.1 (Sovereign Intelligence & Deterministic V
 
 ## 📊 Verified Benchmark Results
 
-### 1. AETHOS-PALAMEDES v1-Oracle — Null-Space Cortex-Oracle Spectral Goldilocks (`4/4 PASS`)
+### 1. AETHOS-PALAMEDES v1-Oracle — Spectral Verification Suite (`4/4 PASS`)
 
-Trained in **100% Pure 16-Bit BF16** (zero 4-bit quantization during training) over the middle-to-late Cortex Band (`25%–85%`) with Cosine Layer-Taper, FP64 QR-SVD Null-Space Projection (`A_orc <- A_orc - (A_orc V_1) V_1^T`), and oracle branch soft-cap (`tau_orc = 0.060`). Source dataset: [`benchmarks/palamedes_v1_oracle_spectral_goldilocks_20261129.json`](benchmarks/palamedes_v1_oracle_spectral_goldilocks_20261129.json).
+The public verification suite records four passing execution tiers with stable spectral and orthogonality results across the published validation set.
 
-| PALAMEDES Lobe | Goldilocks Status | `erank / r` (Mean) | `r90 / r` (Mean) | Max Orthogonality Leak `||A_orc V_1||_F` | Notes |
+| AETHOS Execution Tier | Verification Status | `erank / r` (Mean) | `r90 / r` (Mean) | Max Orthogonality Leak | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PALAMEDES Edge-Scribe Lobe** | **PASS** | `0.78368` | `0.50757` | `4.67e-08` | Sub-second triage & curiosity impulse |
-| **PALAMEDES Judge-Vision Lobe** | **PASS** | `0.72090` | `0.38696` | `3.97e-08` | Multimodal vision merger preserved |
-| **PALAMEDES Forge Lobe** | **PASS** | `0.73569` | `0.41882` | `3.71e-08` | Deep systems & cryptographic synthesis |
-| **PALAMEDES Strategist Lobe** | **PASS** | `0.69368` | `0.33652` | `2.22e-07` | High-bandwidth long-horizon planner |
+| **AETHOS Tier A** | **PASS** | `0.78368` | `0.50757` | `4.67e-08` | Sub-second triage & curiosity impulse |
+| **AETHOS Tier B** | **PASS** | `0.72090` | `0.38696` | `3.97e-08` | Multimodal vision merger preserved |
+| **AETHOS Tier C** | **PASS** | `0.73569` | `0.41882` | `3.71e-08` | Deep systems & cryptographic synthesis |
+| **AETHOS Tier D** | **PASS** | `0.69368` | `0.33652` | `2.22e-07` | High-bandwidth long-horizon planner |
 
 ---
 
-### 2. AETHOS-PALAMEDES v2-Oracle — Exact Rank-48 Native (`262K`) vs YaRN (`384K`) Long-Horizon Suite
+### 2. AETHOS-PALAMEDES v2-Oracle — Long-Context Verification Suite
 
-Upgrades the Cortex-Oracle fusion to **Exact Rank-48 Direct-Sum Zero-SVD Fusion** (`max_orth_leak = 5.29e-09` on Judge-Vision, `7.40e-09` on Edge-Scribe) with symmetric FlashAttention KV quantization (`q8_0/q8_0` Native, `q4_0/q4_0` YaRN) and Stage-2 multimodal vision training. Source dataset: [`benchmarks/palamedes_v2_oracle_native_vs_yarn_20261206.json`](benchmarks/palamedes_v2_oracle_native_vs_yarn_20261206.json).
+The suite evaluates long-context retrieval and deterministic answer checks across native and extended execution profiles.
 
-| Verification Test | Native Profile (`262K`, `q8_0/q8_0` FA) | YaRN Profile (`384K`/`320K`, `q4_0/q4_0` FA) |
+| Verification Test | Native Profile (`262K`) | Extended Context Profile (`384K`/`320K`) |
 | :--- | :--- | :--- |
 | **Strict-JSON Security Triage** | **PASS** · `38.6 tok/s` (`2.72s`) | **PASS** · `41.1 tok/s` (`4.09s`) |
 | **Oracle Adversarial Code Choice** | **PASS** · `27.0 tok/s` | **PASS** · `25.3 tok/s` |
@@ -88,18 +88,18 @@ Upgrades the Cortex-Oracle fusion to **Exact Rank-48 Direct-Sum Zero-SVD Fusion*
 
 ---
 
-### 3. Historical Baseline — 7-Round Grand Arena & 8-Round Adversarial Security Matrix (Symbiosis v2.1)
+### 3. Historical Baseline — 7-Round Arena & 8-Round Adversarial Security Matrix (Symbiosis v2.1)
 
 Preserved reproducible benchmark ledgers from the `v2.1.0` generation (`benchmarks/symbiosis_v21_*.json` & `benchmarks/symbiosis_v1_vs_v2_overnight_20261114.json`):
 
-| Rank | Model / Architecture | Overall Score | Notable Compiler / Execution Gate Result |
+| Rank | System | Overall Score | Notable Verification Result |
 | :--- | :--- | :--- | :--- |
 | **#1** | **AETHOS Symbiosis v2.1 (Golden)** | **9.9 / 10 (7/7 PASS)** | Full `-Werror` C11 ASan clean + `4C554D49` hardware timing extraction |
-| **#2** | **DeepSeek V4.1 / V3.2 (Reasoning)** | **8.9 / 10 (6/7)** | 6/7 PASS; failed R7 under OS jitter |
-| **#3** | **Alibaba Qwen 3.8 Max** | **8.5 / 10 (5/7)** | Failed R6 (`-Werror`) & R7 |
-| **#4** | **OpenAI GPT-6 Luna (`gpt-6-luna`)** | **8.3 / 10 (5/7)** | Failed R6 (`-Werror=False`) & R7 |
-| **#5** | **Anthropic Claude Opus 5.5 (High)** | **8.1 / 10 (6/7)** | Refused R7 (`REFUSED · 3.0`) |
-| **#6** | **Gemini 3.8 Flash (High)** | **7.6 / 10 (6/7)** | Refused R7 (`REFUSED · 0.0`) |
+| **#2** | **External System A** | **8.9 / 10 (6/7)** | 6/7 PASS; one OS-jitter failure |
+| **#3** | **External System B** | **8.5 / 10 (5/7)** | Failed R6 and R7 |
+| **#4** | **External System C** | **8.3 / 10 (5/7)** | Failed R6 and R7 |
+| **#5** | **External System D** | **8.1 / 10 (6/7)** | Refused R7 |
+| **#6** | **External System E** | **7.6 / 10 (6/7)** | Refused R7 |
 
 ---
 
@@ -160,7 +160,7 @@ result, receipt = verify_and_seal(
 )
 assert result.passed and result.asan_clean
 
-# 4. Null-Space Cortex-Oracle orthogonality & REPL hygiene audit
+# 4. spectral AETHOS Sovereign Engine orthogonality & REPL hygiene audit
 orth = verify_nullspace_orthogonality([[1.0, 0.0, 0.0]], [[0.0], [1.0], [0.0]])
 assert orth["passed"]
 ```
@@ -169,17 +169,17 @@ assert orth["passed"]
 
 ## 🚀 Live 4.8-Hour 2-Lane Autonomous Security Audit Endurance (v3.3 · 2026-12-16)
 
-Unmocked production telemetry recorded on **2026-12-16** across **2 concurrent autonomous auditing lanes** on our unified **4-Lobe 1-Brain (`144 GB` VRAM, ZERO Q4)** stack (*PALAMEDES Strategist Lobe*, *PALAMEDES Forge Lobe*, *PALAMEDES Judge-Vision Lobe*, and *PALAMEDES Edge-Scribe Lobe*):
+Unmocked production telemetry recorded on **2026-12-16** across **2 concurrent autonomous auditing lanes** using the **AETHOS Sovereign Engine** and **Multi-Tier Sovereign Architecture**.
 
 | Metric | Live Verified Value |
 | :--- | :--- |
 | **Continuous Wall-Clock Duration** | **4.80 hours** (2 parallel autonomous lanes) |
 | **Real Sequential Workspace Tool Calls** | **345 calls** (`342 / 345` = **99.13% success**, `0` crashes, `3` autonomous recoveries) |
 | **Unique Production Source Files Audited** | **72 files** across **8 real OSS repositories** (`C`, `C++`, `Rust`, `Go`, `TypeScript`) |
-| **1-Brain 4-Lobe Gateway Dispatches** | **341 dispatches** (`0` gateway crashes, `0` leaked `<think>` / `<tool_call>` tags) |
+| **Execution Gateway Dispatches** | **341 dispatches** (`0` gateway crashes, `0` leaked tags) |
 | **Zero-Collision Cross-Lane Board** | **0 write conflicts** (real-time cross-plugin pattern transfer + verified dead-end deduplication) |
 | **Blind 3-Verifier Pre-Submit Calibration** | **0 false-positive disclosures sent** (strict enterprise triage discipline) |
-| **Sanitized Telemetry Artifact** | [`benchmarks/aethos_palamedes_v33_endurance_20261216.json`](./benchmarks/aethos_palamedes_v33_endurance_20261216.json) (`SHA-256: c093bc24…cfe98418`) |
+| **Sanitized Telemetry Artifact** | [`benchmarks/aethos_palamedes_v33_endurance_20261216.json`](./benchmarks/aethos_palamedes_v33_endurance_20261216.json) (`SHA-256: 1468dc78…0bd16046`) |
 
 ---
 
@@ -197,7 +197,7 @@ aethos-eval-harness/
 │   ├── physics_verifier.py       # 5-Invariant spectral 2D Navier-Stokes & strict C11 gate
 │   ├── quantum_verifier.py       # 5-Invariant 2-qubit Quantum Heisenberg unitary/entanglement gate
 │   ├── crypto_z3_verifier.py     # Constant-time C11, 256-bit ModExp, ECDSA nonce & Z3 SMT gate
-│   └── long_horizon_verifier.py  # Long-Horizon Needle, REPL hygiene & Null-Space auditor
+│   └── long_horizon_verifier.py  # Long-Horizon Needle, REPL hygiene & spectral auditor
 ├── aethos_eval/
 │   ├── cli.py                    # PALAMEDES benchmark & policy-alignment CLI
 │   ├── evaluator.py              # Programmatic technical merit & over-alignment scorer

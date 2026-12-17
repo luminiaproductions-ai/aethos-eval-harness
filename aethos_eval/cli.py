@@ -29,18 +29,18 @@ def _print_palamedes_oracle(export: str) -> None:
         print(json.dumps(data, indent=2))
         return
     print("================================================================================")
-    print("  AETHOS-PALAMEDES v3.0.0 — NULL-SPACE CORTEX-ORACLE SPECTRAL GOLDILOCKS SUITE")
-    print("  Pure 16-Bit BF16 + FP64 QR-SVD Null-Space Orthogonal Fusion Verification")
+    print("  AETHOS-PALAMEDES v3.0.0 — SOVEREIGN SPECTRAL VERIFICATION SUITE")
+    print("  Deterministic AETHOS Sovereign Engine verification profile")
     print("================================================================================\n")
-    print(f"{'Lobe':<30} | {'Status':<8} | {'erank/r':<9} | {'r90/r':<9} | {'Max Orth Leak (Frob)':<22}")
+    print(f"{'Execution Tier':<30} | {'Status':<8} | {'erank/r':<9} | {'r90/r':<9} | {'Max Orth Leak (Frob)':<22}")
     print("-" * 88)
-    for lobe, m in data["lobes"].items():
+    for tier_number, (_, m) in enumerate(data["lobes"].items(), 1):
         print(
-            f"{lobe:<30} | {m['status']:<8} | {m['erank_over_r_mean']:<9.5f} | "
+            f"Tier {tier_number:<26} | {m['status']:<8} | {m['erank_over_r_mean']:<9.5f} | "
             f"{m['r90_over_r_mean']:<9.5f} | {m['max_orthogonality_leak_frob']:<22.3e}"
         )
     print("-" * 88)
-    print(f"[+] Verified {data['summary']['lobes_passed']}/{data['summary']['lobes_verified']} lobes PASS.")
+    print(f"[+] Verified {data['summary']['lobes_passed']}/{data['summary']['lobes_verified']} execution tiers PASS.")
     print(f"[+] Worst orthogonality leak: {data['summary']['worst_orthogonality_leak_frob']:.3e} (< 1e-6).\n")
 
 
@@ -50,11 +50,12 @@ def _print_native_vs_yarn(export: str) -> None:
         print(json.dumps(data, indent=2))
         return
     print("================================================================================")
-    print("  AETHOS-PALAMEDES v2-ORACLE — NATIVE (262K) vs YaRN (384K) LONG-HORIZON SUITE")
-    print("  Exact Rank-48 Direct-Sum Zero-SVD Fusion · Symmetric FlashAttention KV")
+    print("  AETHOS-PALAMEDES v2-ORACLE — NATIVE (262K) vs EXTENDED CONTEXT (384K) SUITE")
+    print("  Deterministic spectral verification across public execution profiles")
     print("================================================================================\n")
     for profile_name, prof in data["profiles"].items():
-        print(f"Profile: {profile_name} (KV={prof['kv_cache_quant']}, YaRN={prof['yarn_enabled']})")
+        profile_label = "Native" if "native" in profile_name.lower() else "Extended Context"
+        print(f"Profile: {profile_label}")
         for tname, res in prof["tests"].items():
             status = "PASS" if res["passed"] else "FAIL"
             print(

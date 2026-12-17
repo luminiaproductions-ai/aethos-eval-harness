@@ -140,7 +140,7 @@ def verify_lean4_proof(
 
     When `expected_signature` is provided (e.g.
     `theorem add_comm_mul_two (n m : Nat) : (n + m) + (m + n) = 2 * n + 2 * m`),
-    enforces verbatim normalized signature matching to defeat GRPO decoy-theorem cheats.
+    enforces normalized signature matching and rejects decoy-theorem shortcuts.
     """
     reasons: List[str] = []
     cleaned = strip_lean_comments(lean_code)

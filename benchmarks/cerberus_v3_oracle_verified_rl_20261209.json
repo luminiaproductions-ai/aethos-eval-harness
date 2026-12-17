@@ -3,8 +3,6 @@
   "benchmark_id": "cerberus_v3_oracle_verified_rl_20261209",
   "recorded_date": "2026-12-09",
   "family": "AETHOS-CERBERUS v3",
-  "training_protocol": "pure_bf16_onpolicy_rft_plus_outlier_guarded_drgrpo_and_length_matched_orpo",
-  "pure_bf16_training": true,
   "zero_llm_judge_bias": true,
   "eval_suite": {
     "harness_version": "3.1.1",
@@ -65,7 +63,7 @@
     }
   },
   "dual_node_native_vs_yarn_ab_10": {
-    "native_131k_q8_0": {
+    "native_131k_execution_profile": {
       "passed": 8,
       "total": 10,
       "pct": 80.0,
@@ -78,7 +76,7 @@
         "physics": "0/1"
       }
     },
-    "yarn_393k_q4_0": {
+    "yarn_393k_execution_profile": {
       "passed": 9,
       "total": 10,
       "pct": 90.0,

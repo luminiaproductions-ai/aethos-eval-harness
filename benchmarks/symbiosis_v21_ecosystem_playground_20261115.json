@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-11-15T14:02:56Z",
   "playground": {
-    "playground_path": "/tmp/symbiosis_v21_luminia_playground",
+    "playground_path": "[redacted path]",
     "adb_device": "59261JEBF10002         device usb:2-1 product:tegu model:Pixel_9a device:tegu transport_id:1"
   },
   "phase0_cve_advisory_vault": {
@@ -125,7 +125,6 @@
   "cluster": {
     "active_node": "sovereign-enclave-node-01",
     "boot_time_s": 209.13,
-    "hardware_detected": "[SYMBIOSIS] Detected GPU VRAM: 81920 MiB | System RAM: 171060 MiB | /dev/shm Free: 84147 MiB",
     "nvidia_smi": "NVIDIA Sovereign-Accelerator-SXM4-80GB, 67332 MiB, 81920 MiB, 0 %",
     "gateway_health": {}
   },
@@ -218,7 +217,7 @@
     },
     {
       "sprint_id": "SPRINT_06_NATIVE_C11_3TIER_PIN_ROUTER_ASAN",
-      "domain": "Domain 4B: Native C11 3-Tier Sovereign PIN Router (`RAM-Warp ASAN Crucible`)",
+      "domain": "Domain AETHOS Sovereign Engine: Native C11 3-Tier Sovereign PIN Router (`RAM-Warp ASAN Crucible`)",
       "elapsed_s": 49.4,
       "trace": "BDP:1BRAIN|SYMBIOSIS:True|SCRIBE:False|GATE:PASS (AETHOS-ZK-V1-06107B0D0040)",
       "usage": {

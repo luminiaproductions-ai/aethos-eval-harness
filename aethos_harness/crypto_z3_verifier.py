@@ -70,7 +70,7 @@ def verify_constant_time_c11(
     if reasons:
         return {"passed": False, "stage": "static", "reasons": reasons}
 
-    # Reject any candidate-supplied main() to prevent GRPO harness-bypass cheats!
+    # Reject candidate-supplied main() functions to prevent verifier-bypass cheats!
     has_main = bool(re.search(r"\bmain\s*\(", cleaned))
     if has_main:
         return {"passed": False, "stage": "static", "reasons": ["CT_STATIC_FORBIDDEN_CANDIDATE_MAIN"]}

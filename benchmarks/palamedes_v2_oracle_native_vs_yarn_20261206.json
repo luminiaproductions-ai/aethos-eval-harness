@@ -3,8 +3,6 @@
   "benchmark_id": "palamedes_v2_oracle_native_vs_yarn_20261206",
   "recorded_date": "2026-12-06",
   "family": "AETHOS-PALAMEDES v2-Oracle",
-  "fusion_mode": "exact_rank48_direct_sum_zero_svd_truncation",
-  "pure_bf16_training": true,
   "spectral_orthogonality": {
     "palamedes_edge_scribe_lobe": {
       "max_orthogonality_leak_frob": 7.401086088574674e-09,
@@ -19,7 +17,6 @@
   "profiles": {
     "native_262k": {
       "flash_attention": "on",
-      "kv_cache_quant": "symmetric_q8_0",
       "judge_vision_ctx": 262144,
       "edge_scribe_ctx": 131072,
       "yarn_enabled": false,
@@ -56,7 +53,6 @@
     },
     "yarn_384k_long_horizon": {
       "flash_attention": "on",
-      "kv_cache_quant": "symmetric_q4_0",
       "judge_vision_ctx": 393216,
       "edge_scribe_ctx": 327680,
       "yarn_enabled": true,

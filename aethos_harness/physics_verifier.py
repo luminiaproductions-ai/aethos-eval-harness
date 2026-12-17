@@ -209,7 +209,7 @@ def verify_strict_c11_asan_ubsan(
 
     When `test_harness_c` is provided, rejects any candidate-supplied `main()`,
     appends the verifier-owned hidden C11 test driver, and requires `required_marker`
-    on stdout (eliminating GRPO self-test / `printf("ok")` bypasses).
+    on stdout (eliminating self-test / `printf("ok")` bypasses).
     """
     import re as _re
 

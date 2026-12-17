@@ -1,14 +1,14 @@
-"""AETHOS-PALAMEDES v3.0.0 Long-Horizon Needle, REPL Hygiene & Null-Space Spectral Auditors.
+"""AETHOS-PALAMEDES v3.0.0 long-horizon and deterministic trace auditors.
 
 Provides deterministic, zero-LLM-bias evaluation gates introduced in PALAMEDES v1/v2-Oracle:
   1. Long-Horizon Needle-in-a-Haystack (`build_long_horizon_needle_prompt`, `verify_needle_recall`):
-     Deterministic token-calibrated needle benchmarks beyond native 262K windows (e.g. 308K+ YaRN).
+      Evaluates retrieval over extended contexts using reproducible public fixtures.
   2. Multi-Turn Agentic REPL Trace Auditor (`audit_repl_trace`):
      Enforces zero 1-cycle (`A -> A`) / 2-cycle (`A <-> B`) Markov tool oscillations without
      intervening file mutations, zero leaked internal tags (`</think>`, `<tool_call>`), zero
      stale summary regurgitation on follow-up turns, and verified workspace mutations.
-  3. Null-Space Cortex-Oracle Spectral Auditor (`compute_erank_ratio`, `verify_nullspace_orthogonality`):
-     Independent FP64 verification of orthogonality leak `||A_orc @ V_1||_F` and Shannon
+   3. Deterministic Spectral Auditor (`compute_erank_ratio`, `verify_nullspace_orthogonality`):
+      Measures orthogonality and effective-rank stability for execution fusion.
      effective-rank ratio `erank(S) / r` for subspace-orthogonal adapter fusion.
 """
 
@@ -194,7 +194,7 @@ def verify_nullspace_orthogonality(
     *,
     max_leak_frob: float = 1e-6,
 ) -> Dict[str, Any]:
-    """Verify FP64 Frobenius orthogonality leak `||A_orc @ V_1||_F < max_leak_frob`.
+    """Verify that the supplied execution basis satisfies the configured orthogonality bound.
 
     Works in pure Python with zero external dependencies (uses exact double precision).
     `a_orc` has shape (r_orc, d) and `v1_basis` has shape (d, r_base).

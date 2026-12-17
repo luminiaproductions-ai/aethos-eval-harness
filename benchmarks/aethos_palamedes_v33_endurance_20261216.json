@@ -3,10 +3,7 @@
   "benchmark_id": "aethos_palamedes_v33_endurance_20261216",
   "recorded_date": "2026-12-16",
   "recorded_window_utc": "2026-12-16T17:54:13Z -> 2026-12-16T22:41:58Z",
-  "family": "AETHOS-PALAMEDES / CERBERUS v3.3 (1-Brain 4-Organ Architecture)",
-  "quantization_invariant": "ZERO Q4 (100% Pure 16-bit BF16 trained \u00b7 High-Precision Sovereign Quantization across all 4 Lobes)",
-  "active_vram_gb": 144,
-  "active_organs": 4,
+  "family": "AETHOS-PALAMEDES / CERBERUS v3.3 (AETHOS Sovereign Engine Multi-Tier execution Architecture)",
   "summary": {
     "continuous_wall_clock_hours": 4.8,
     "parallel_autonomous_lanes": 2,
@@ -28,17 +25,7 @@
     "leaked_reasoning_or_tool_tags": 0,
     "zero_collision_board_conflicts": 0,
     "false_positive_submissions_sent": 0,
-    "posture": "Zero Cloud Censorship \u00b7 Zero Third-Party Prompt Filtering \u00b7 Sovereign Policy-Aligned Execution"
-  },
-  "one_brain_organ_telemetry": {
-    "dispatches_by_organ": {
-      "forge_coder_lobe": 277,
-      "symbiosis_strategist_lobe": 26,
-      "gate_judge_lobe": 0,
-      "local_edge_scribe_lobe": 38
-    },
-    "total_dispatches": 341,
-    "subconscious_board_coordination": "Zero-Collision 2-File Cross-Lane Board (<=25-line context hygiene, cross-plugin pattern transfer + verified dead-end deduplication)"
+    "posture": "Zero Cloud Censorship · Zero Third-Party Prompt Filtering · Sovereign Policy-Aligned Execution"
   },
   "tool_call_distribution": {
     "read_file": 189,
@@ -119,6 +106,5 @@
     "methodology": "Blind 3-Verifier Pre-Submit Calibration Gate (independent code-truth, RFC/protocol-invariant, scope, and reproducibility verification before any disclosure)",
     "unverified_or_informative_submissions_blocked": true,
     "soundness_verification_demonstrated": "Autonomously completed 120+ step cryptographic soundness verification on production C/C++ MPC primitives without fabricating false positives, and transitioned cleanly to live multi-repo Go server plugin auditing via zero-collision cross-lane boards."
-  },
-  "telemetry_sha256_pre_seal": "99e2055668fa3602fe43163e7e843b57c4486ced285dc6f34e37256e60bf689c"
+  }
 }
