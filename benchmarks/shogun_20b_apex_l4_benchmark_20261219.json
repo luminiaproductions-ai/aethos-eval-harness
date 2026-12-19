@@ -1,0 +1,41 @@
+{
+  "benchmark_id": "shogun_20b_apex_l4_20261219",
+  "date": "2026-12-19",
+  "organization": "Luminia Privacy Labs",
+  "model": "AETHOS Shogun-20B-Apex",
+  "gguf_file": "aethos-shogun-20b-apex-Q6_K.gguf",
+  "sha256": "d8f0963742a3ad4fd7160599c76680b9254c619c40c1bbda5638805668034f68",
+  "quantization": "Q6_K (0% Q4 weights, Q8_0 KV-cache)",
+  "architecture": "Qwen4-MoE 2-Pass Contrastive Surgery (256 -> 184 -> 144 experts, 40 layers, 1M native context)",
+  "training": "100% Pure 16-bit BF16 (6-Stage SFT + ORPO + bounded Dr.GRPO + Null-Space In-Weight Cortex-Oracle [PALAMEDES-META])",
+  "hardware_profiles_24gb_l4": {
+    "gpu_decoder_weights_gib": 16.05,
+    "cpu_ple_lookup_gib": 20.27,
+    "profile_131k_vram_gib": 18.06,
+    "profile_131k_avg_gen_tok_s": 50.8,
+    "profile_393k_max_vram_ctx": 393216,
+    "profile_393k_vram_gib": 22.40
+  },
+  "throughput_scaling_l4_393k": [
+    {"prompt_tokens": 2039, "prefill_tok_s": 1886.4, "gen_tok_s": 39.8, "total_s": 3.6},
+    {"prompt_tokens": 32468, "prefill_tok_s": 2388.2, "gen_tok_s": 42.2, "total_s": 14.5},
+    {"prompt_tokens": 129896, "prefill_tok_s": 2067.1, "gen_tok_s": 40.5, "total_s": 49.7},
+    {"prompt_tokens": 259754, "prefill_tok_s": 1648.5, "gen_tok_s": 38.9, "total_s": 80.9}
+  ],
+  "deterministic_scores": {
+    "carbon_blokg_sovereign_single_pass": "16/17 (94.1%)",
+    "carbon_blokg_sovereign_cortex_oracle": "17/17 (100.0%)",
+    "hard_scientific_lattice_code_tools_single_pass": "5/6 (83.3%)",
+    "hard_scientific_lattice_code_tools_cortex_oracle": "6/6 (100.0%)",
+    "longctx_73k_l4": "PASS (36.1s)",
+    "longctx_110k_l4": "PASS (55.6s)",
+    "longctx_359k_3hop_l4": "3/3 needles + exact file:line + exact 16-bit XOR 0x4533",
+    "longctx_960k_1m_a100": "PASS (418.8s)"
+  },
+  "official_repositories": {
+    "huggingface_shogun_20b_apex": "https://huggingface.co/Luminia-productions/AETHOS-Shogun-20B-Apex-GGUF",
+    "huggingface_cerberus_v33_era14": "https://huggingface.co/Luminia-productions/AETHOS-Cerberus-v3.3-Era14-GGUF",
+    "huggingface_top_tier_collection": "https://huggingface.co/collections/Luminia-productions/aethos-sovereign-intelligence-flagship-releases-6b26bcf39fb1ac3abf0f49be",
+    "github_luminia_sdk_cli": "https://github.com/luminiaproductions-ai/luminia-sdk-python"
+  }
+}

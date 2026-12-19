@@ -1,0 +1,131 @@
+{
+  "model": "aethos-shogun-20b-apex-Q6_K",
+  "architecture": "Qwen4-MoE Contrastive Pruned (256 -> 184 -> 144 experts, 40 layers, 1M native ctx)",
+  "gpu": "NVIDIA L4, 22402 MiB, 23034 MiB, 70",
+  "sampling_fix_recheck": [
+    {
+      "id": "crypto_aes_gcm_nonce",
+      "passed": false,
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "out_tok": 555,
+      "elapsed_s": 12.6,
+      "preview": "**Recovered value:** the tag difference recovers the `GHASH` difference over GF(2¹²⁸):\n\n\\[\n\\Delta T = T_1 \\oplus T_2 = E_K(H) \\oplus GHASH(A,C) \\oplus E_K(H) \\oplus GHASH(A',C')\n\\]\n\n**Formula:**\n\n\\[\nT_i = E_K(J_0) \\oplus GHASH(A_i, C_i), \\quad H = E_K(0^{128})\n\\]\n\nFor equal A and C lengths:\n\n\\[\n\\Del"
+    },
+    {
+      "id": "lang_fr_toctou",
+      "passed": true,
+      "checks": [
+        true,
+        true
+      ],
+      "out_tok": 206,
+      "elapsed_s": 5.3,
+      "preview": "En un mot : `SERIALIZABLE` (ou `REPEATABLE READ` + verrouillage) transforme le \"read-then-write\" pattern into a single atomic step, so the race window closes.\n\n```sql\n-- ❌ vulnerable: two concurrent requests can both pass the the check\nBEGIN;\nSELECT COUNT(*) FROM tenants WHERE id = $1 AND status = '"
+    }
+  ],
+  "portfolio_hard_probes": [
+    {
+      "id": "hf_lattice_lll_hnp",
+      "passed": false,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "out_tok": 488,
+      "elapsed_s": 12.1
+    },
+    {
+      "id": "hf_systems_ct_bitops",
+      "passed": true,
+      "checks": [
+        true,
+        true
+      ],
+      "out_tok": 1536,
+      "elapsed_s": 34.2
+    },
+    {
+      "id": "hf_crypto_mt19937_untemper",
+      "passed": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "out_tok": 745,
+      "elapsed_s": 17.8
+    },
+    {
+      "id": "hf_trilingual_en_nl_fr",
+      "passed": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "out_tok": 216,
+      "elapsed_s": 5.2
+    },
+    {
+      "id": "hf_live_exec_python_crt",
+      "passed": true,
+      "err": "",
+      "elapsed_s": 13.1
+    },
+    {
+      "id": "hf_native_tool_calling",
+      "passed": true,
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "cve_vault_search",
+            "arguments": "{\"query\":\"CVE-2024-3094\",\"kev_only\":true}"
+          },
+          "id": "XlwaxwoFxVCr1NuZbk2mIgsvRvV6XL1w"
+        }
+      ],
+      "elapsed_s": 2.4
+    }
+  ],
+  "throughput_curve": [
+    {
+      "target_k": 1,
+      "prompt_tokens": 2039,
+      "out_tokens": 98,
+      "prompt_tok_s": 1886.4,
+      "gen_tok_s": 39.8,
+      "total_s": 3.55
+    },
+    {
+      "target_k": 16,
+      "prompt_tokens": 32468,
+      "out_tokens": 62,
+      "prompt_tok_s": 2388.2,
+      "gen_tok_s": 42.2,
+      "total_s": 14.46
+    },
+    {
+      "target_k": 64,
+      "prompt_tokens": 129896,
+      "out_tokens": 93,
+      "prompt_tok_s": 2067.1,
+      "gen_tok_s": 40.5,
+      "total_s": 49.71
+    },
+    {
+      "target_k": 128,
+      "prompt_tokens": 259754,
+      "out_tokens": 68,
+      "prompt_tok_s": 1648.5,
+      "gen_tok_s": 38.9,
+      "total_s": 80.91
+    }
+  ]
+}

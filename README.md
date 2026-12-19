@@ -18,6 +18,22 @@ Engineered under Luminia's **Multi-Tier Sovereign Architecture Architecture** (*
 
 ---
 
+## 🔥 Latest Release — AETHOS Shogun-20B-Apex (2026-12-19, 24 GB GPU Breakthrough)
+
+**2-Pass Contrastive MoE Surgery (`256 → 184 → 144` experts) + Pure 16-Bit BF16 Recovery + Null-Space In-Weight Cortex-Oracle (`[PALAMEDES-META]`) — Pure `Q6_K` (`0% Q4`):**
+
+- **GPU Decoder Weights (all 40/40 layers, `-ngl 99`):** **`16.05 GiB` VRAM** (`18.06 GiB` @ `131K` Q8_0 ctx · `50.8 tok/s` avg on NVIDIA L4)
+- **Max Pure-VRAM Context on 24 GB L4:** **`393,216` (`393K`) Q8_0 KV-cache** (`22.40 GiB` VRAM) — sustaining **`1,648.5 tok/s` prefill** and **`38.9 tok/s` generation** at **`259,754` (`260K`) input tokens**
+- **Verified Deterministic Suites:** **`17/17` (`100%`)** Carbon + Blok G Crypto-Folding + Sovereign Suite & **`6/6` (`100%`)** Hard Scientific/Lattice/Code/Tool Suite with In-Weight Cortex-Oracle pre-pass · **`359,429`-tok 3-Hop XOR `0x4533`** on L4 · **`960,695`-tok (~1M) Multi-Hop PASS** on A100
+- **Raw Benchmark Telemetry:** `benchmarks/shogun_20b_apex_l4_benchmark_20261219.json` · `benchmarks/eval_shogun_20b_apex_l4_q6k.json` · `benchmarks/hf_portfolio_benchmark_l4_q6k.json`
+- **Official Repositories:**
+  - 🤗 **HuggingFace — Shogun-20B-Apex (`Q6_K`, 0% Q4):** [`Luminia-productions/AETHOS-Shogun-20B-Apex-GGUF`](https://huggingface.co/Luminia-productions/AETHOS-Shogun-20B-Apex-GGUF)
+  - 🤗 **HuggingFace — Cerberus v3.3 Era-14 Suite:** [`Luminia-productions/AETHOS-Cerberus-v3.3-Era14-GGUF`](https://huggingface.co/Luminia-productions/AETHOS-Cerberus-v3.3-Era14-GGUF)
+  - 🤗 **HuggingFace — Top-Tier Collection:** [`AETHOS Sovereign Intelligence — Top-Tier Releases`](https://huggingface.co/collections/Luminia-productions/aethos-sovereign-intelligence-flagship-releases-6b26bcf39fb1ac3abf0f49be)
+  - 💻 **GitHub — Official Luminia CLI & Python SDK:** [`luminiaproductions-ai/luminia-sdk-python`](https://github.com/luminiaproductions-ai/luminia-sdk-python)
+
+---
+
 ## ⚡ Quick Setup — Configure AETHOS-PALAMEDES in Your Sovereign CLI
 
 Paste the setup block below into **Luminia CLI (`luminia`)**, **Antigravity CLI**, **OpenCode**, **Codex CLI**, or **Cursor** to configure the Sovereign API Gateway and run the full deterministic verification suite:
